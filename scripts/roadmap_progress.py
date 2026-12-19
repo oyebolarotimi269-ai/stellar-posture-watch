@@ -74,7 +74,8 @@ def counts(text: str) -> tuple[list[Count], Count]:
     tally: dict[int, list[int]] = {}
     phase_done = phase_total = 0
     gates: list[int] = []
-    for line in text.splitlines():
+    seen: dict[str, int] = {}
+    for number, line in enumerate(text.splitlines(), 1):
         heading = PHASE_RE.match(line)
         if heading:
             key = int(heading.group(1))
@@ -83,6 +84,13 @@ def counts(text: str) -> tuple[list[Count], Count]:
             continue
         task = TASK_RE.match(line.strip())
         if task and tally:
+            task_id = task.group(2)
+            if task_id in seen:
+                raise SystemExit(
+                    f"roadmap_progress: duplicate task id {task_id} "
+                    f"on lines {seen[task_id]} and {number}"
+                )
+            seen[task_id] = number
             bucket = tally[max(tally)]
             bucket[1] += 1
             bucket[0] += _tally(task.group(1))

@@ -78,10 +78,11 @@ run and a hosted run use the same two versions. `mypy` reads its target list fro
 `pyproject.toml`. The suite runs on 3.11 and 3.12; if you add a syntax feature, check the
 floor as well as your own interpreter.
 
-If you change `action.yml`, run the two parsers that catch what a reviewer will not:
+If you change `action.yml`, run the standard-library checker for input bindings,
+shell expressions, pinned actions and composite step rules:
 
 ```bash
-python3 -c 'import yaml,sys; yaml.safe_load(open("action.yml")); print("parses")'
+python3 scripts/check_action.py
 ```
 
 and open the pull request, because `.github/workflows/self-check.yml` consumes the local

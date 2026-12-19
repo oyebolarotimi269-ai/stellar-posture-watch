@@ -97,6 +97,10 @@ EXPECTED_ISSUES: frozenset[int] = frozenset(
         98,
         100,
         102,
+        128,
+        130,
+        132,
+        133,
         134,
         135,
         136,
@@ -175,9 +179,10 @@ def parse_phase_nine_rows(text: str) -> list[TaskRow]:
     current_id: str | None = None
     current_line = 0
     chunks: list[str] = []
+    collecting = False
 
     def flush() -> None:
-        nonlocal current_id, current_line, chunks
+        nonlocal current_id, current_line, chunks, collecting
         if current_id is None:
             return
         body = " ".join(" ".join(chunks).split())
@@ -186,6 +191,7 @@ def parse_phase_nine_rows(text: str) -> list[TaskRow]:
         current_id = None
         current_line = 0
         chunks = []
+        collecting = False
 
     for number, line in enumerate(text.splitlines(), 1):
         if line.startswith(PHASE_NINE_PREFIX):
@@ -202,8 +208,12 @@ def parse_phase_nine_rows(text: str) -> list[TaskRow]:
             current_id = match.group(2)
             current_line = number
             chunks = [line]
-        elif current_id is not None:
-            chunks.append(line)
+            collecting = True
+        elif current_id is not None and collecting:
+            if line[:1] in {" ", "\t"}:
+                chunks.append(line)
+            elif line.strip():
+                collecting = False
     else:
         flush()
     return rows
