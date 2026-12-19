@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T18:56Z (merge upstream #280-#282; renumber #134-#137 guards to 9.134-9.137)
+Last updated: 2026-12-19T19:00Z (merge upstream #283-#284; renumber #134-#137 guards to 9.136-9.139)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1111,22 +1111,22 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   direct stdlib tests cover empty, missing, invalid-UTF-8 and whitespace files, a valid
   composite action, and ordered diagnostics for multiple violations. Production code,
   renderer escaping and the hidden state comment are unchanged. **Issue:** #203.
-- [x] **9.134** Check the site's local assets and navigation fragments. Done-when:
+- [x] **9.136** Check the site's local assets and navigation fragments. Done-when:
   `tests/test_site_integrity.py` parses `site/index.html`, skips absolute URLs, `mailto:`,
   `data:` and `javascript:`, asserts every remaining relative target exists under `site/` and
   every `#fragment` has a matching `id`, checks the six nav links, and proves it fails on a
   temporary copy with one id renamed. **Issue:** #134.
-- [x] **9.135** Scan `scripts/*.py` imports for standard-library membership. Done-when:
+- [x] **9.137** Scan `scripts/*.py` imports for standard-library membership. Done-when:
   `tests/test_stdlib_imports.py` walks each script with `ast`, compares every root module with
   `sys.stdlib_module_names`, refuses relative and sibling-script imports with an empty local
   allowlist, names file, module and line, and proves it fails on a temporary non-stdlib import.
   **Issue:** #135.
-- [x] **9.136** Hold every Phase 9 roadmap row to one unique `**Issue:**` link. Done-when:
+- [x] **9.138** Hold every Phase 9 roadmap row to one unique `**Issue:**` link. Done-when:
   `tests/test_roadmap_issue_links.py` parses the Phase 9 block with continuation lines,
   requires exactly one marker per task row, checks uniqueness and the expected set, names task
   id, line and failure kind, and proves it fails on a temporary copy with one marker deleted.
   **Issue:** #136.
-- [x] **9.137** Resolve relative links and fragments in the shipped Markdown docs. Done-when:
+- [x] **9.139** Resolve relative links and fragments in the shipped Markdown docs. Done-when:
   `tests/test_doc_links.py` scans `README.md`, `CONTRIBUTING.md`, `SECURITY.md`,
   `ARCHITECTURE.md` and `docs/*.md` outside fenced blocks and inline code, ignores external
   URLs and `mailto:`, resolves relative files and GitHub-style heading fragments, reports
@@ -1141,6 +1141,10 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 - [x] **9.132** Pin `SHA_PIN` boundary behaviour in `scripts/check_action.py:23`. Done-when: `tests/test_scripts_check_actionpy_sha_pin.py` pins the 40 character hex boundary on both sides, case, name and comment shapes, whitespace, anchoring and the `$` trailing-newline difference between `match` and `fullmatch`, plus the shipped `action.yml` pins. **Issue:** #186.
 
 - [x] **9.133** Treat a missing README metrics marker as stale in `scripts/sync_readme.py`. Done-when: `tests/test_sync_readme_markers.py` pins missing START, missing END, both missing and the happy path, names each missing marker on stderr, exits 1 and writes nothing in check and plain modes. **Issue:** #151.
+
+- [x] **9.134** Pin both `uses:` lines the site builder emits. Done-when: `site/assets/site.js` pins `actions/checkout` at the sha the example workflow uses with its `# v7.0.1` comment, and the action at a 40 hex placeholder under a comment that says to substitute the full sha that was read; `tests/test_site_builder_pins.py` extracts the template from `site/assets/site.js` as text and refuses any `uses:` that is not a full sha or a local path. **Issue:** #152.
+
+- [x] **9.135** Make every number and runner in `docs/WAVE_SUBMISSION.md` traceable to this repository. Done-when: the document names `python3 -m unittest discover -s tests -t tests` as the runner, states the badge test count, keeps the 167 cases of the first green run beside its job id, and attributes each Scorecard reading; `tests/test_wave_packet_claims.py` pins the runner, count, attribution and cross-reference. **Issue:** #150.
 
 ## 6. Gates
 
@@ -1207,7 +1211,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 136 | 136 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 138 | 138 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1216,8 +1220,10 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
-| 2026-12-19T18:56Z | Merge upstream #280-#282 (changelog order, mypy targets, tool version claims, gate labels, SHA_PIN tests, README marker guard) with the four integrity guards for #134-#137. Renumber those four rows to 9.134-9.137, complete upstream rows 9.132-9.133 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1089 tests. | 9.132, 9.133, 9.134, 9.135, 9.136, 9.137 |
+| 2026-12-19T19:00Z | Merge upstream #280-#284 (changelog order, mypy targets, tool version claims, gate labels, SHA_PIN tests, README marker guard, site builder pins, Wave packet claims) with the four integrity guards for #134-#137. Renumber those four rows to 9.136-9.139, complete upstream rows 9.132-9.135 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1118 tests. | 9.132, 9.133, 9.134, 9.135, 9.136, 9.137, 9.138, 9.139 |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
+| 2026-12-19T15:24Z | `docs/WAVE_SUBMISSION.md` names the runner this repository has (`python3 -m unittest discover -s tests -t tests`, not `pytest`), states the badge's test count, keeps the 167 cases of the first green run beside its job id, and attributes each Scorecard reading (5.2 job 126460914087 at `8a308ac`; 7.4 dated 2026-11-09 with no run recorded; 6.9 job 155684980782 at `91e79a6` on 2026-12-19) instead of presenting 7.4 as live (#150). `tests/test_wave_packet_claims.py` pins the runner, the count, the attribution and the cross-reference. Regenerate progress table and README metrics. | 9.135 |
+| 2026-12-19T15:19Z | The workflow the site builder emits pins both `uses:` lines (#152): `actions/checkout` at the sha the example workflow uses with its `# v7.0.1` comment, and the action at a 40 hex placeholder under a comment that says to substitute the full sha that was read. `tests/test_site_builder_pins.py` extracts the template from `site/assets/site.js` as text and refuses any `uses:` that is not a full sha or a local path, with the checker tested on its own strings first. Regenerate progress table and README metrics. | 9.134 |
 | 2026-12-19T15:15Z | `scripts/sync_readme.py` no longer lets `--check` pass when `<!-- METRICS:START -->` or `<!-- METRICS:END -->` is gone from the README (#151): the missing marker is named on stderr, the exit is 1 and nothing is written, in check and in plain runs. `tests/test_sync_readme_markers.py` pins the four cases and the refusal; the real README and badge files are unchanged by the code. Regenerate progress table and README metrics. | 9.133 |
 | 2026-12-19T15:11Z | Add focused boundary unit tests for `check_action.SHA_PIN` (#186): the 40 character hex boundary on both sides, case, name and comment shapes, whitespace, anchoring and the `$` trailing-newline difference between `match` and `fullmatch`, plus the shipped `action.yml` pins. No production code, escaping, or hidden state comment changes; regenerate progress table and README metrics. | 9.132 |
 | 2026-12-19T15:08Z | Close 9.128 to 9.131: sort the changelog newest first and delete the stray blank line with an order guard; add `scripts/sync_readme.py` and `scripts/lock_dev_requirements.py` to the mypy target list with a tree guard; add a README-versus-pin dev tool version guard and correct the README ruff claim to 0.17.6; derive the gate row label from the counted gate ids (`G1 to G5`, `G1, G3, G5`, or `Gates`) with direct tests; regenerate the progress table and README metrics. | 9.128, 9.129, 9.130, 9.131 |
