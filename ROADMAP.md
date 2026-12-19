@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T13:37Z (pin check_action.check boundaries, #203)
+Last updated: 2026-12-19T18:08Z (site, stdlib import, roadmap link and doc link guards, #134-#137)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -666,13 +666,6 @@ it is why this repository's value right now is the plumbing rather than the find
   as `escape()` already did). Removed either fix and the cases that cover it fail; the state
   marker decodes unchanged under every case. `render_report.py` moves, so the owner's review is
   required per section 8 of the issue. Issue: #24.
-- [ ] **9.6** The Scorecard gaps this repository can close. Added 2026-11-05 from 2.8's own
-  reading, which named four checks and left them as numbers: `Pinned-Dependencies` 6 for the
-  unpinned `pip install -r` line in `ci.yml`, `Dependency-Update-Tool` for no
-  `.github/dependabot.yml`, `SAST` 0 for no analyzer, and `Fuzzing` 0 for a renderer that parses
-  chain-derived JSON. `Branch-Protection` 4 is deliberately not in this row: 2.7 states it as its
-  own limit, and an approving review nobody would give himself is not readiness. **Issue:** #25.
-
 - [x] **9.6** The Scorecard gaps this repository can close. Done-when: `requirements-dev.txt`
   carries inline `--hash=sha256:...` entries for every wheel installed in CI (ruff, mypy and all
   transitive deps — ast-serialize, librt, mypy-extensions, pathspec, typing-extensions — covering
@@ -799,7 +792,6 @@ it is why this repository's value right now is the plumbing rather than the find
 - [x] **9.63** Zero-budget state marker test. Done-when: `tests/test_state_budget_zero.py` renders `tests/fixtures/report-findings.json` with `--max-state-entries 0` and asserts the body contains "carries 0 of 1", the state marker is present and matches `MARKER_RE`, decodes to an empty list `[]`, and the summary has `omitted == 1` and `changed` is `True`. **Issue:** #39.
 - [x] **9.64** Empty-marker baseline test. Done-when: `tests/test_state_empty_marker.py` renders `report-clean.json` with a previous body whose state marker encodes `[]` and asserts `changed == False`, "unchanged since the previous run" is present, and "establishes the baseline" is absent; then renders `report-findings.json` with the same previous body and asserts `summary["new"] == 1` and `changed` is `True`. **Issue:** #41.
 - [x] **9.65** Summary key set test. Done-when: `tests/test_summary_keys.py` renders `report-findings.json` with `--summary-out` and asserts the key set equals `{"changed", "new", "resolved", "open", "high", "warn", "accepted", "omitted", "as_of"}`, the seven count fields are integers, `changed` is bool, `as_of` is str, `sync_issue.read_summary` accepts the written file without raising, and `comment_body` returns a string containing the `as_of` date. **Issue:** #42.
-- [x] **9.66** Refuse `--max-state-entries` below zero. Done-when: `main()` rejects a value below zero with one line naming `--max-state-entries` and the minimum (`0`), exits 2 before the report is read, and zero still renders an empty marker with a correct partial notice. `tests/test_state_budget_negative.py` covers negative, zero and normal budgets and failed before the change. **Issue:** #49.
 - [x] **9.67** Collapse newlines in `escape()` before special-char substitution. Done-when:
   `escape()` applies `_NEWLINE.sub(" ", ...)` (matching `\r\n`, `\r`, and `\n`) before
   `MARKDOWN_SPECIAL.sub(...)` so a CR, LF or CRLF in a chain-derived field cannot end the table
@@ -1107,7 +1099,28 @@ it is why this repository's value right now is the plumbing rather than the find
 - [x] **9.122** Pin `check_action.check` boundary behaviour (#203). Done-when:
   direct stdlib tests cover empty, missing, invalid-UTF-8 and whitespace files, a valid
   composite action, and ordered diagnostics for multiple violations. Production code,
-  renderer escaping and the hidden state comment are unchanged.
+  renderer escaping and the hidden state comment are unchanged. **Issue:** #203.
+- [x] **9.123** Check the site's local assets and navigation fragments. Done-when:
+  `tests/test_site_integrity.py` parses `site/index.html`, skips absolute URLs, `mailto:`,
+  `data:` and `javascript:`, asserts every remaining relative target exists under `site/` and
+  every `#fragment` has a matching `id`, checks the six nav links, and proves it fails on a
+  temporary copy with one id renamed. **Issue:** #134.
+- [x] **9.124** Scan `scripts/*.py` imports for standard-library membership. Done-when:
+  `tests/test_stdlib_imports.py` walks each script with `ast`, compares every root module with
+  `sys.stdlib_module_names`, refuses relative and sibling-script imports with an empty local
+  allowlist, names file, module and line, and proves it fails on a temporary non-stdlib import.
+  **Issue:** #135.
+- [x] **9.125** Hold every Phase 9 roadmap row to one unique `**Issue:**` link. Done-when:
+  `tests/test_roadmap_issue_links.py` parses the Phase 9 block with continuation lines,
+  requires exactly one marker per task row, checks uniqueness and the expected set, names task
+  id, line and failure kind, and proves it fails on a temporary copy with one marker deleted.
+  **Issue:** #136.
+- [x] **9.126** Resolve relative links and fragments in the shipped Markdown docs. Done-when:
+  `tests/test_doc_links.py` scans `README.md`, `CONTRIBUTING.md`, `SECURITY.md`,
+  `ARCHITECTURE.md` and `docs/*.md` outside fenced blocks and inline code, ignores external
+  URLs and `mailto:`, resolves relative files and GitHub-style heading fragments, reports
+  source file, line and target, and proves it fails on a temporary copy with one heading
+  renamed. **Issue:** #137.
 
 ## 6. Gates
 
@@ -1174,7 +1187,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 123 | 124 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 126 | 126 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1183,7 +1196,7 @@ it is why this repository's value right now is the plumbing rather than the find
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
-| 2026-12-19T13:37Z | Add six direct stdlib tests for `check_action.check` boundary and representative inputs (#203). Production code, renderer escaping and the hidden state comment are unchanged. | 9.122 |
+| 2026-12-19T18:08Z | Add four stdlib-only integrity guards: `tests/test_site_integrity.py` checks local site assets and navigation fragments (#134), `tests/test_stdlib_imports.py` scans every script for non-stdlib, relative and sibling imports (#135), `tests/test_roadmap_issue_links.py` requires exactly one unique expected `**Issue:**` link per Phase 9 row (#136), and `tests/test_doc_links.py` resolves relative links and heading fragments in the shipped Markdown docs (#137). Repair the Phase 9 rows by adding the missing marker on 9.122 and removing two duplicate rows (unticked 9.6 and duplicate 9.66) so issue links stay unique; update README metrics and badge data. | 9.123, 9.124, 9.125, 9.126 |
 | 2026-12-18T06:23Z | Add focused boundary unit tests for `check_action.main` (#204), `lock_dev_requirements.ROOT` (#205), `render_report._strip_fences` (#239), and `render_report.status_line` (#249) across four stdlib-only test modules (`tests/test_scripts_check_actionpy_main.py`, `tests/test_scripts_lock_dev_requirementspy_root.py`, `tests/test_scripts_render_reportpy__strip_fences.py`, `tests/test_scripts_render_reportpy_status_line.py`), adding 33 test cases without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.118, 9.119, 9.120, 9.121 |
 | 2026-12-17T13:21Z | Add focused boundary unit tests for `render_report.encode_state` (#238) pinning empty and zero-budget inputs, the count and character budget edges, fingerprint ordering, hostile non-ASCII messages and `decode_state` round-trips, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.117 |
 | 2026-12-17T13:19Z | Add focused boundary unit tests for `render_report.split_accepted` (#237) pinning empty input, exact-`True` acceptance, ignored non-dict entries, cross-account and cross-rule fingerprint matching, duplicate handling and non-mutation plus a representative fixture split, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.116 |
