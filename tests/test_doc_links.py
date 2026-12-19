@@ -102,9 +102,13 @@ def strip_code(text: str) -> list[str]:
             else:
                 result.append(_blank_inline_code(line))
             continue
-        if marker is not None and marker[0] == fence[0] and marker[1] >= fence[1]:
-            if _closes_fence(line, marker):
-                fence = None
+        if (
+            marker is not None
+            and marker[0] == fence[0]
+            and marker[1] >= fence[1]
+            and _closes_fence(line, marker)
+        ):
+            fence = None
         result.append("")
     return result
 
@@ -139,9 +143,13 @@ def heading_slugs(text: str) -> set[str]:
                 fence = marker
                 continue
         else:
-            if marker is not None and marker[0] == fence[0] and marker[1] >= fence[1]:
-                if _closes_fence(line, marker):
-                    fence = None
+            if (
+                marker is not None
+                and marker[0] == fence[0]
+                and marker[1] >= fence[1]
+                and _closes_fence(line, marker)
+            ):
+                fence = None
             continue
         match = HEADING_RE.match(line)
         if not match:

@@ -46,7 +46,7 @@ tests/                  432 cases, loopback only, including captured reports
 <!-- METRICS:START -->
 | Indicator | Value | Source |
 |---|---|---|
-| Unit & Action Tests | **1048 passing** | `python -m unittest` |
+| Unit & Action Tests | **1089 passing** | `python -m unittest` |
 | Supported Findings | **4 active rules** (`acct-*`, `flag-*`) | `action.yml` |
 | Runtime Footprint | **0 external dependencies** | Python standard library |
 | State Tracking | **Idempotent issue marker** | `<!-- posture-watch:v1:state -->` |
@@ -233,7 +233,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 ```
 
 Those are the commands, re-run locally on 2026-11-04: the suite passes its 167 cases on both
-Python 3.12.3 and 3.11.16, and `ruff` 0.17.3 and `mypy` 2.4.0 (clean on the ten typed files)
+Python 3.12.3 and 3.11.16, and `ruff` 0.17.6 and `mypy` 2.4.0 (clean on the thirteen typed files)
 come from a pinned tool venv whose own interpreter is 3.14.0. That is what `ROADMAP.md`
 claims and nothing more. `.github/workflows/ci.yml` runs them on 3.11 on
 every pull request and every push to `main`, `.github/workflows/roadmap-check.yml` is the

@@ -44,6 +44,7 @@ class Count:
     name: str
     done: int
     total: int
+    ids: tuple[str, ...] = ()
 
     def row(self) -> str:
         cells = (self.key, self.name, self.done, self.total, _percent(self.done, self.total))
@@ -63,6 +64,15 @@ def _tally(mark: str) -> int:
     return 1 if mark == "x" else 0
 
 
+def _gate_label(ids: tuple[str, ...]) -> str:
+    if not ids:
+        return "Gates"
+    numbers = [int(gate_id[1:]) for gate_id in ids]
+    if numbers == list(range(numbers[0], numbers[0] + len(numbers))):
+        return f"{ids[0]} to {ids[-1]}"
+    return ", ".join(ids)
+
+
 def _title(name: str) -> str:
     """`Ground truth (blocks everything)` renders as `Ground truth`."""
     return name.split(" (")[0].strip()
@@ -73,7 +83,7 @@ def counts(text: str) -> tuple[list[Count], Count]:
     titles: dict[int, str] = {}
     tally: dict[int, list[int]] = {}
     phase_done = phase_total = 0
-    gates: list[int] = []
+    gates: list[tuple[str, int]] = []
     seen: dict[str, int] = {}
     for number, line in enumerate(text.splitlines(), 1):
         heading = PHASE_RE.match(line)
@@ -97,7 +107,7 @@ def counts(text: str) -> tuple[list[Count], Count]:
             continue
         gate = GATE_RE.match(line.strip())
         if gate:
-            gates.append(_tally(gate.group(1)))
+            gates.append((gate.group(2), _tally(gate.group(1))))
 
     rows: list[Count] = []
     if not tally:
@@ -112,11 +122,13 @@ def counts(text: str) -> tuple[list[Count], Count]:
             phase_done += finished
             phase_total += all_tasks
 
+    gate_ids = tuple(gate_id for gate_id, _ in gates)
     gate_row = Count(
         key="Gates",
-        name=f"G1 to G{len(gates)}" if gates else "Gates",
-        done=sum(gates),
+        name=_gate_label(gate_ids),
+        done=sum(mark for _, mark in gates),
         total=len(gates),
+        ids=gate_ids,
     )
     rows.append(gate_row)
     return rows, Count(key="sum", name="sum", done=phase_done, total=phase_total)
