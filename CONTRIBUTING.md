@@ -66,11 +66,13 @@ says why in one line.
 ## Checks
 
 ```bash
+python3 scripts/check_action.py
 python3 -m unittest discover -s tests -t tests
 ruff check . && ruff format --check .
 mypy
 scripts/check_roadmap_touched.sh origin/main
 python3 scripts/roadmap_progress.py --check ROADMAP.md
+python3 scripts/sync_readme.py --check
 ```
 
 `ruff` and `mypy` are pinned in `requirements-dev.txt`, the file CI installs from, so a local
